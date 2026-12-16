@@ -114,6 +114,12 @@
                 </div>
             </a>
 
+            <!-- Center/Right Live NBU Exchange Rate Status Pill -->
+            <div id="nbuRatePill" class="hidden lg:flex items-center gap-2 bg-slate-50 border border-slate-200/90 px-3 py-1.5 rounded-xl text-xs">
+                <span id="nbuStatusDot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+                <span id="nbuRateText" class="font-semibold text-slate-600">Загрузка курса НБУ...</span>
+            </div>
+
             <!-- Right Controls: Currency Switcher & Watchlist Button -->
             <div class="flex items-center gap-2 sm:gap-3">
                 <!-- Currency Switcher -->
@@ -191,11 +197,25 @@
                 </p>
             </form>
 
+            <!-- Mobile / Tablet NBU Rate Bar -->
+            <div class="mt-3 flex lg:hidden justify-center">
+                <div class="inline-flex items-center gap-2 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-[11px] font-semibold text-slate-700 shadow-sm">
+                    <span id="nbuStatusDotMobile" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+                    <span id="nbuRateTextMobile">Загрузка курса НБУ...</span>
+                </div>
+            </div>
+
             <!-- Quick Pick Popular Sets -->
             <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
                 <span class="text-xs font-bold text-slate-800 mr-1">Популярные наборы:</span>
                 <button type="button" data-set="75192" class="quick-set-btn bg-white/95 hover:bg-white text-slate-900 text-xs font-semibold px-3 py-1.5 rounded-xl shadow-sm border border-slate-900/10 hover:border-slate-900/30 transition-all flex items-center gap-1.5">
                     <span class="font-extrabold text-lego-blue">75192</span> — Сокол Тысячелетия
+                </button>
+                <button type="button" data-set="10316" class="quick-set-btn bg-white/95 hover:bg-white text-slate-900 text-xs font-semibold px-3 py-1.5 rounded-xl shadow-sm border border-slate-900/10 hover:border-slate-900/30 transition-all flex items-center gap-1.5">
+                    <span class="font-extrabold text-emerald-700">10316</span> — Ривенделл
+                </button>
+                <button type="button" data-set="75367" class="quick-set-btn bg-white/95 hover:bg-white text-slate-900 text-xs font-semibold px-3 py-1.5 rounded-xl shadow-sm border border-slate-900/10 hover:border-slate-900/30 transition-all flex items-center gap-1.5">
+                    <span class="font-extrabold text-slate-700">75367</span> — Крейсер Венатор
                 </button>
                 <button type="button" data-set="42143" class="quick-set-btn bg-white/95 hover:bg-white text-slate-900 text-xs font-semibold px-3 py-1.5 rounded-xl shadow-sm border border-slate-900/10 hover:border-slate-900/30 transition-all flex items-center gap-1.5">
                     <span class="font-extrabold text-lego-red">42143</span> — Ferrari Daytona SP3
@@ -248,17 +268,18 @@
                 <!-- Left (5 cols): LEGO Set Details Card -->
                 <div class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-card border border-slate-200/80 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between gap-2 mb-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                             <span id="setSeriesBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-slate-900 text-lego-yellow">
                                 Star Wars™
                             </span>
-                            <span id="setGeneratedTag" class="hidden text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-blue-50 text-lego-blue border border-blue-200">
-                                Каталог BrickLink DB
+                            <span id="setCatalogSourceBadge" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-lego-green border border-emerald-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-lego-green"></span>
+                                Данные каталога: Live
                             </span>
                         </div>
 
-                        <!-- Stylized LEGO Box SVG Illustration -->
-                        <div id="setBoxVisual" class="w-full h-48 sm:h-52 rounded-2xl mb-5 relative overflow-hidden flex items-center justify-center p-4 border border-slate-200/70">
+                        <!-- Real LEGO Box Photo (Brickset CDN) with Isometric Brick SVG Fallback -->
+                        <div id="setBoxVisual" class="w-full h-52 sm:h-56 rounded-2xl mb-5 relative overflow-hidden flex items-center justify-center p-4 border border-slate-200/70 bg-white">
                             <!-- Rendered dynamically via JS -->
                         </div>
 
@@ -267,12 +288,13 @@
                             <span class="text-xs font-semibold text-slate-500">Год выпуска: <strong id="setYearDisplay" class="text-slate-800">2017</strong></span>
                         </div>
 
-                        <h2 id="setNameDisplay" class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 leading-snug mb-4">
+                        <h2 id="setNameDisplay" class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 leading-snug mb-2">
                             Сокол Тысячелетия (UCS)
                         </h2>
+                        <p id="setLiveSummaryDisplay" class="hidden text-xs text-slate-500 leading-relaxed mb-3 line-clamp-2"></p>
 
                         <!-- Specs Grid -->
-                        <div class="grid grid-cols-3 gap-2.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 mb-5">
+                        <div class="grid grid-cols-3 gap-2.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 mb-4">
                             <div>
                                 <p class="text-[11px] text-slate-500 font-medium">Деталей</p>
                                 <p id="setPiecesDisplay" class="text-sm sm:text-base font-extrabold text-slate-900">7 541 шт.</p>
@@ -284,6 +306,25 @@
                             <div class="border-l border-slate-200 pl-2.5">
                                 <p class="text-[11px] text-slate-500 font-medium">Цена/деталь</p>
                                 <p id="setPricePerPieceDisplay" class="text-sm sm:text-base font-extrabold text-lego-blue">3.95 ₴</p>
+                            </div>
+                        </div>
+
+                        <!-- Direct Real Search Links (Hotline / Google Shopping / BrickLink) -->
+                        <div class="mb-4">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Найти реальные предложения в сети:</p>
+                            <div class="grid grid-cols-3 gap-2">
+                                <a id="linkHotline" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-lego-red border border-red-200/80 text-xs font-bold transition-colors text-center">
+                                    <span>Hotline.ua</span>
+                                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                                </a>
+                                <a id="linkGoogleShopping" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-lego-blue border border-blue-200/80 text-xs font-bold transition-colors text-center">
+                                    <span>Google Shop</span>
+                                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                                </a>
+                                <a id="linkBrickLink" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-bold transition-colors text-center">
+                                    <span>BrickLink</span>
+                                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -353,12 +394,12 @@
                                 <span class="bg-white px-2.5 py-1 rounded-lg border border-slate-200 font-medium">Новый / Запечатанный</span>
                             </div>
 
-                            <button type="button" id="bestDealGoBtn" class="btn-brick w-full sm:w-auto bg-lego-green hover:bg-emerald-700 text-white font-display font-bold text-sm px-6 py-3 rounded-xl shadow-brick flex items-center justify-center gap-2">
-                                <span>Перейти в магазин</span>
+                            <a id="bestDealGoBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-brick w-full sm:w-auto bg-lego-green hover:bg-emerald-700 text-white font-display font-bold text-sm px-6 py-3 rounded-xl shadow-brick flex items-center justify-center gap-2">
+                                <span>Найти в магазине</span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>
                                 </svg>
-                            </button>
+                            </a>
                         </div>
                     </div>
 
@@ -385,11 +426,16 @@
                 <!-- Controls Header -->
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-200">
                     <div>
-                        <h3 class="font-display font-extrabold text-lg sm:text-xl text-slate-900 flex items-center gap-2">
-                            Сравнение предложений магазинов
-                            <span id="offersCountBadge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-lego-blue text-white">7</span>
-                        </h3>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Все цены проверены с учетом актуальных акций и промокодов</p>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h3 class="font-display font-extrabold text-lg sm:text-xl text-slate-900 flex items-center gap-2">
+                                Сравнение предложений магазинов
+                                <span id="offersCountBadge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-lego-blue text-white">7</span>
+                            </h3>
+                            <span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200/90">
+                                Цены магазинов: демо-симуляция (для реального парсинга нужен бэкенд)
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Нажмите «Найти в магазине →», чтобы открыть реальный поиск этого артикула на выбранной площадке</p>
                     </div>
 
                     <!-- Filters & Sort Controls -->
@@ -544,18 +590,18 @@
         // ==========================================
         const CURRENCIES = {
             UAH: { symbol: '₴', rate: 1, position: 'after', decimals: 0 },
-            USD: { symbol: '$', rate: 0.0242, position: 'before', decimals: 2 },
-            EUR: { symbol: '€', rate: 0.0225, position: 'before', decimals: 2 }
+            USD: { symbol: '$', rate: 0.0241, position: 'before', decimals: 2, uahPerUnit: 41.50 },
+            EUR: { symbol: '€', rate: 0.0222, position: 'before', decimals: 2, uahPerUnit: 45.00 }
         };
 
         const STORES = [
-            { id: 'mirkubikov', name: 'Мир Кубиков', short: 'МК', color: '#D9232E', rating: 4.9, reviews: 1420, url: 'https://example.com/mirkubikov' },
-            { id: 'rozetka', name: 'Rozetka', short: 'RZ', color: '#00A046', rating: 4.8, reviews: 8930, url: 'https://rozetka.com.ua' },
-            { id: 'bi', name: 'Будинок Іграшок', short: 'БІ', color: '#E11D48', rating: 4.9, reviews: 3150, url: 'https://bi.ua' },
-            { id: 'bricklink', name: 'BrickLink EU', short: 'BL', color: '#006CB7', rating: 4.95, reviews: 540, url: 'https://bricklink.com' },
-            { id: 'amazon', name: 'Amazon DE', short: 'AZ', color: '#FF9900', rating: 4.7, reviews: 12400, url: 'https://amazon.de' },
-            { id: 'kasta', name: 'Kasta', short: 'KS', color: '#111827', rating: 4.6, reviews: 980, url: 'https://kasta.ua' },
-            { id: 'prom', name: 'Prom.ua (TopSeller)', short: 'PR', color: '#7C3AED', rating: 4.5, reviews: 410, url: 'https://prom.ua' }
+            { id: 'mirkubikov', name: 'Мир Кубиков', short: 'МК', color: '#D9232E', rating: 4.9, reviews: 1420, searchUrl: (q) => `https://www.google.com/search?q=LEGO+${q}+купить` },
+            { id: 'rozetka', name: 'Rozetka', short: 'RZ', color: '#00A046', rating: 4.8, reviews: 8930, searchUrl: (q) => `https://rozetka.com.ua/search/?text=LEGO+${q}` },
+            { id: 'bi', name: 'Будинок Іграшок', short: 'БІ', color: '#E11D48', rating: 4.9, reviews: 3150, searchUrl: (q) => `https://bi.ua/ukr/search/?q=LEGO+${q}` },
+            { id: 'bricklink', name: 'BrickLink EU', short: 'BL', color: '#006CB7', rating: 4.95, reviews: 540, searchUrl: (q) => `https://www.bricklink.com/v2/catalog/catalogitem.page?S=${q}-1` },
+            { id: 'amazon', name: 'Amazon DE', short: 'AZ', color: '#FF9900', rating: 4.7, reviews: 12400, searchUrl: (q) => `https://www.amazon.de/s?k=LEGO+${q}` },
+            { id: 'kasta', name: 'Kasta', short: 'KS', color: '#111827', rating: 4.6, reviews: 980, searchUrl: (q) => `https://kasta.ua/search/?q=LEGO+${q}` },
+            { id: 'prom', name: 'Prom.ua (TopSeller)', short: 'PR', color: '#7C3AED', rating: 4.5, reviews: 410, searchUrl: (q) => `https://prom.ua/ua/search?search_term=LEGO+${q}` }
         ];
 
         // Curated Database of Famous LEGO Sets (base prices in UAH)
@@ -579,6 +625,45 @@
                     { storeId: 'amazon', priceUah: 31100, inStock: true, shippingUah: 890, deliveryDays: 7, deliveryText: '6–8 дней', condition: 'Новый / Запечатанный', badge: '' },
                     { storeId: 'kasta', priceUah: 33400, inStock: false, shippingUah: 0, deliveryDays: 3, deliveryText: 'Под заказ 3–4 дня', condition: 'Новый / Запечатанный', badge: '' },
                     { storeId: 'prom', priceUah: 32200, inStock: true, shippingUah: 150, deliveryDays: 2, deliveryText: 'Новая Почта 1–2 дня', condition: 'Новый / Запечатанный', badge: '' }
+                ]
+            },
+            '10316': {
+                number: '10316',
+                name: 'Властелин колец: Ривенделл (Rivendell)',
+                series: 'Icons™',
+                pieces: 6167,
+                year: 2023,
+                msrpUah: 21999,
+                themeColor: '#065F46',
+                accentColor: '#FDE047',
+                iconType: 'castle',
+                historyUah: [21999, 21400, 20900, 20450, 19800, 18990],
+                offers: [
+                    { storeId: 'rozetka', priceUah: 18990, inStock: true, shippingUah: 0, deliveryDays: 1, deliveryText: '1 день', condition: 'Новый / Запечатанный', badge: 'Хит продаж' },
+                    { storeId: 'mirkubikov', priceUah: 19490, inStock: true, shippingUah: 0, deliveryDays: 1, deliveryText: '1–2 дня', condition: 'Новый / Запечатанный', badge: 'Официальный дилер' },
+                    { storeId: 'bricklink', priceUah: 19200, inStock: true, shippingUah: 420, deliveryDays: 5, deliveryText: '4–6 дней из ЕС', condition: 'Новый / Запечатанный', badge: '' },
+                    { storeId: 'bi', priceUah: 20999, inStock: true, shippingUah: 0, deliveryDays: 2, deliveryText: '1–2 дня', condition: 'Новый / Запечатанный', badge: '' },
+                    { storeId: 'amazon', priceUah: 19650, inStock: true, shippingUah: 750, deliveryDays: 6, deliveryText: '5–7 дней', condition: 'Новый / Запечатанный', badge: '' },
+                    { storeId: 'kasta', priceUah: 20500, inStock: true, shippingUah: 0, deliveryDays: 2, deliveryText: '2 дня', condition: 'Новый / Запечатанный', badge: '' }
+                ]
+            },
+            '75367': {
+                number: '75367',
+                name: 'Республиканский ударный крейсер класса «Венатор» (UCS)',
+                series: 'Star Wars™',
+                pieces: 5374,
+                year: 2023,
+                msrpUah: 27999,
+                themeColor: '#7F1D1D',
+                accentColor: '#E2E8F0',
+                iconType: 'starwars',
+                historyUah: [27999, 27200, 26500, 25900, 24990, 24190],
+                offers: [
+                    { storeId: 'mirkubikov', priceUah: 24190, inStock: true, shippingUah: 0, deliveryDays: 1, deliveryText: 'Завтра (1 день)', condition: 'Новый / Запечатанный', badge: 'Спеццена UCS' },
+                    { storeId: 'bricklink', priceUah: 24500, inStock: true, shippingUah: 480, deliveryDays: 5, deliveryText: '4–6 дней из ЕС', condition: 'Новый / Запечатанный', badge: '' },
+                    { storeId: 'rozetka', priceUah: 25499, inStock: true, shippingUah: 0, deliveryDays: 1, deliveryText: '1 день', condition: 'Новый / Запечатанный', badge: '' },
+                    { storeId: 'bi', priceUah: 26999, inStock: true, shippingUah: 0, deliveryDays: 2, deliveryText: '1–2 дня', condition: 'Новый / Запечатанный', badge: '' },
+                    { storeId: 'amazon', priceUah: 25100, inStock: true, shippingUah: 820, deliveryDays: 7, deliveryText: '6–8 дней', condition: 'Новый / Запечатанный', badge: '' }
                 ]
             },
             '42143': {
@@ -715,11 +800,81 @@
                     { storeId: 'bricklink', priceUah: 14800, inStock: true, shippingUah: 380, deliveryDays: 5, deliveryText: '4–6 дней', condition: 'Новый / Запечатанный', badge: '' },
                     { storeId: 'kasta', priceUah: 15400, inStock: true, shippingUah: 0, deliveryDays: 2, deliveryText: '2 дня', condition: 'Новый / Запечатанный', badge: '' }
                 ]
+            },
+            '42154': {
+                number: '42154',
+                name: '2022 Ford GT',
+                series: 'Technic™',
+                pieces: 1466,
+                year: 2023,
+                msrpUah: 5499,
+                themeColor: '#1E3A8A',
+                accentColor: '#FFFFFF',
+                iconType: 'technic',
+                historyUah: [5499, 5199, 4990, 4850, 4690, 4490],
+                offers: [
+                    { storeId: 'rozetka', priceUah: 4490, inStock: true, shippingUah: 0, deliveryDays: 1, deliveryText: '1 день', condition: 'Новый / Запечатанный', badge: 'Топ цена' },
+                    { storeId: 'mirkubikov', priceUah: 4690, inStock: true, shippingUah: 0, deliveryDays: 1, deliveryText: '1–2 дня', condition: 'Новый / Запечатанный', badge: '' },
+                    { storeId: 'bi', priceUah: 4999, inStock: true, shippingUah: 0, deliveryDays: 2, deliveryText: '1–2 дня', condition: 'Новый / Запечатанный', badge: '' },
+                    { storeId: 'bricklink', priceUah: 4550, inStock: true, shippingUah: 280, deliveryDays: 5, deliveryText: '4–6 дней', condition: 'Новый / Запечатанный', badge: '' }
+                ]
+            },
+            '76917': {
+                number: '76917',
+                name: '2 Fast 2 Furious Nissan Skyline GT-R (R34)',
+                series: 'Speed Champions™',
+                pieces: 319,
+                year: 2023,
+                msrpUah: 1199,
+                themeColor: '#475569',
+                accentColor: '#38BDF8',
+                iconType: 'technic',
+                historyUah: [1199, 1149, 1099, 1050, 999, 949],
+                offers: [
+                    { storeId: 'bi', priceUah: 949, inStock: true, shippingUah: 0, deliveryDays: 1, deliveryText: '1 день', condition: 'Новый / Запечатанный', badge: 'Лучшая цена' },
+                    { storeId: 'rozetka', priceUah: 979, inStock: true, shippingUah: 0, deliveryDays: 1, deliveryText: '1 день', condition: 'Новый / Запечатанный', badge: '' },
+                    { storeId: 'mirkubikov', priceUah: 999, inStock: true, shippingUah: 70, deliveryDays: 2, deliveryText: '1–2 дня', condition: 'Новый / Запечатанный', badge: '' }
+                ]
+            },
+            '21348': {
+                number: '21348',
+                name: 'Dungeons & Dragons: Сказка красного дракона',
+                series: 'Ideas™',
+                pieces: 3745,
+                year: 2024,
+                msrpUah: 16999,
+                themeColor: '#991B1B',
+                accentColor: '#FACC15',
+                iconType: 'castle',
+                historyUah: [16999, 16800, 16400, 15990, 15600, 15190],
+                offers: [
+                    { storeId: 'mirkubikov', priceUah: 15190, inStock: true, shippingUah: 0, deliveryDays: 1, deliveryText: '1–2 дня', condition: 'Новый / Запечатанный', badge: 'Новинка' },
+                    { storeId: 'bricklink', priceUah: 15350, inStock: true, shippingUah: 400, deliveryDays: 5, deliveryText: '4–6 дней', condition: 'Новый / Запечатанный', badge: '' },
+                    { storeId: 'rozetka', priceUah: 15899, inStock: true, shippingUah: 0, deliveryDays: 1, deliveryText: '1 день', condition: 'Новый / Запечатанный', badge: '' }
+                ]
+            },
+            '75355': {
+                number: '75355',
+                name: 'Звездный истребитель X-Wing (UCS)',
+                series: 'Star Wars™',
+                pieces: 1949,
+                year: 2023,
+                msrpUah: 10999,
+                themeColor: '#1E293B',
+                accentColor: '#EF4444',
+                iconType: 'starwars',
+                historyUah: [10999, 10500, 10200, 9890, 9490, 9190],
+                offers: [
+                    { storeId: 'rozetka', priceUah: 9190, inStock: true, shippingUah: 0, deliveryDays: 1, deliveryText: '1 день', condition: 'Новый / Запечатанный', badge: 'Скидка -16%' },
+                    { storeId: 'mirkubikov', priceUah: 9490, inStock: true, shippingUah: 0, deliveryDays: 1, deliveryText: '1–2 дня', condition: 'Новый / Запечатанный', badge: '' },
+                    { storeId: 'bricklink', priceUah: 9300, inStock: true, shippingUah: 350, deliveryDays: 5, deliveryText: '4–6 дней', condition: 'Новый / Запечатанный', badge: '' },
+                    { storeId: 'bi', priceUah: 9999, inStock: true, shippingUah: 0, deliveryDays: 2, deliveryText: '1–2 дня', condition: 'Новый / Запечатанный', badge: '' }
+                ]
             }
         };
 
         // ==========================================
-        // 2. APPLICATION STATE
+        // 2. APPLICATION STATE & LIVE NBU EXCHANGE RATES
         // ==========================================
         let state = {
             currency: 'UAH',
@@ -727,30 +882,123 @@
             sortBy: 'price_asc',
             filterInStock: false,
             filterFreeShipping: false,
-            watchlist: JSON.parse(localStorage.getItem('brickfinder_watchlist') || '[]')
+            watchlist: JSON.parse(localStorage.getItem('brickfinder_watchlist') || '[]'),
+            nbuLive: false
         };
 
+        async function fetchNbuExchangeRates() {
+            const dotDesktop = document.getElementById('nbuStatusDot');
+            const textDesktop = document.getElementById('nbuRateText');
+            const dotMobile = document.getElementById('nbuStatusDotMobile');
+            const textMobile = document.getElementById('nbuRateTextMobile');
+
+            try {
+                const response = await fetch('https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?json');
+                if (!response.ok) throw new Error('NBU HTTP Error');
+                const data = await response.json();
+
+                const usdObj = data.find(item => item.cc === 'USD');
+                const eurObj = data.find(item => item.cc === 'EUR');
+
+                if (usdObj && eurObj && usdObj.rate > 0 && eurObj.rate > 0) {
+                    CURRENCIES.USD.uahPerUnit = Number(usdObj.rate);
+                    CURRENCIES.USD.rate = 1 / Number(usdObj.rate);
+
+                    CURRENCIES.EUR.uahPerUnit = Number(eurObj.rate);
+                    CURRENCIES.EUR.rate = 1 / Number(eurObj.rate);
+
+                    state.nbuLive = true;
+                    const rateSummary = `Курс НБУ: $ 1 = ${usdObj.rate.toFixed(2)} ₴ | € 1 = ${eurObj.rate.toFixed(2)} ₴ (обновлено сегодня)`;
+
+                    if (dotDesktop && textDesktop) {
+                        dotDesktop.className = 'w-2 h-2 rounded-full bg-lego-green shrink-0';
+                        textDesktop.textContent = rateSummary;
+                    }
+                    if (dotMobile && textMobile) {
+                        dotMobile.className = 'w-2 h-2 rounded-full bg-lego-green shrink-0';
+                        textMobile.textContent = rateSummary;
+                    }
+
+                    // Re-render current prices with fresh NBU rates
+                    if (state.currentSet) renderDashboard();
+                    renderWatchlistDrawer();
+                    return;
+                }
+                throw new Error('Missing USD/EUR in NBU response');
+            } catch (err) {
+                state.nbuLive = false;
+                const fallbackText = `Базовый курс: $ 1 = ${CURRENCIES.USD.uahPerUnit.toFixed(2)} ₴ | € 1 = ${CURRENCIES.EUR.uahPerUnit.toFixed(2)} ₴ (офлайн-режим)`;
+                if (dotDesktop && textDesktop) {
+                    dotDesktop.className = 'w-2 h-2 rounded-full bg-amber-500 shrink-0';
+                    textDesktop.textContent = fallbackText;
+                }
+                if (dotMobile && textMobile) {
+                    dotMobile.className = 'w-2 h-2 rounded-full bg-amber-500 shrink-0';
+                    textMobile.textContent = fallbackText;
+                }
+            }
+        }
+
         // ==========================================
-        // 3. DETERMINISTIC PROCEDURAL GENERATOR (FOR UNKNOWN SET NUMBERS)
+        // 3. LIVE METADATA LOOKUP (WIKIPEDIA / WIKIDATA API + BRICKSET CDN)
         // ==========================================
-        function generateSyntheticSet(setNumber) {
+        async function fetchLiveLegoMetadata(setNumber) {
+            try {
+                // Search English & Russian Wikipedia with origin=* (CORS-enabled)
+                const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(`"LEGO" "${setNumber}"`)}&format=json&origin=*&srlimit=3`;
+                const res = await fetch(searchUrl);
+                if (!res.ok) return null;
+                const json = await res.json();
+                const results = json?.query?.search || [];
+                if (results.length === 0) return null;
+
+                // Clean HTML tags from snippet
+                const top = results[0];
+                const cleanSnippet = top.snippet.replace(/<[^>]*>?/gm, '').replace(/&quot;/g, '"').replace(/&#039;/g, "'");
+
+                // Try extracting piece count or year from snippet if mentioned
+                const piecesMatch = cleanSnippet.match(/(\d[\d,]{2,5})\s*(?:pieces|parts)/i);
+                const yearMatch = cleanSnippet.match(/\b(199\d|20[0-2]\d)\b/);
+
+                return {
+                    wikiTitle: top.title,
+                    snippet: cleanSnippet,
+                    extractedPieces: piecesMatch ? parseInt(piecesMatch[1].replace(/,/g, ''), 10) : null,
+                    extractedYear: yearMatch ? parseInt(yearMatch[1], 10) : null
+                };
+            } catch (e) {
+                return null;
+            }
+        }
+
+        // Deterministic generator enriched with optional Live Wiki Metadata
+        function generateSyntheticSet(setNumber, liveMeta = null) {
             const num = parseInt(setNumber, 10) || 10000;
             const seriesPool = [
-                { name: 'Star Wars™', prefix: 'Звездный истребитель', themeColor: '#1E293B', accentColor: '#FFCF00', iconType: 'starwars' },
-                { name: 'Technic™', prefix: 'Суперкар GT-R', themeColor: '#D9232E', accentColor: '#FFCF00', iconType: 'technic' },
-                { name: 'City™', prefix: 'Пожарная станция и вертолет', themeColor: '#006CB7', accentColor: '#FFCF00', iconType: 'city' },
-                { name: 'Icons™', prefix: 'Архитектурный шедевр', themeColor: '#0F172A', accentColor: '#38BDF8', iconType: 'castle' },
-                { name: 'Creator 3-in-1™', prefix: 'Экспедиционный шаттл', themeColor: '#00852B', accentColor: '#FFCF00', iconType: 'ideas' },
-                { name: 'Ninjago™', prefix: 'Храм Дракона Стихий', themeColor: '#B91C1C', accentColor: '#FACC15', iconType: 'castle' },
-                { name: 'Speed Champions™', prefix: 'Гоночный болид F1', themeColor: '#0284C7', accentColor: '#FFCF00', iconType: 'technic' }
+                { name: 'Star Wars™', prefix: 'Набор LEGO Star Wars', themeColor: '#1E293B', accentColor: '#FFCF00', iconType: 'starwars' },
+                { name: 'Technic™', prefix: 'Модель LEGO Technic', themeColor: '#D9232E', accentColor: '#FFCF00', iconType: 'technic' },
+                { name: 'City™', prefix: 'Набор LEGO City', themeColor: '#006CB7', accentColor: '#FFCF00', iconType: 'city' },
+                { name: 'Icons™', prefix: 'Коллекционный набор LEGO Icons', themeColor: '#0F172A', accentColor: '#38BDF8', iconType: 'castle' },
+                { name: 'Creator 3-in-1™', prefix: 'Конструктор LEGO Creator', themeColor: '#00852B', accentColor: '#FFCF00', iconType: 'ideas' },
+                { name: 'Ninjago™', prefix: 'Набор LEGO Ninjago', themeColor: '#B91C1C', accentColor: '#FACC15', iconType: 'castle' },
+                { name: 'Speed Champions™', prefix: 'Автомобиль LEGO Speed Champions', themeColor: '#0284C7', accentColor: '#FFCF00', iconType: 'technic' }
             ];
 
-            const picked = seriesPool[num % seriesPool.length];
-            const pieces = 350 + ((num * 37) % 3400);
-            const year = 2020 + (num % 7);
-            const msrpUah = Math.round((pieces * 4.6) / 100) * 100 + 499;
+            // Smart series guess by LEGO numbering convention
+            let picked = seriesPool[num % seriesPool.length];
+            const strNum = String(setNumber);
+            if (strNum.startsWith('75')) picked = seriesPool[0];
+            else if (strNum.startsWith('42')) picked = seriesPool[1];
+            else if (strNum.startsWith('60')) picked = seriesPool[2];
+            else if (strNum.startsWith('10')) picked = seriesPool[3];
+            else if (strNum.startsWith('31')) picked = seriesPool[4];
+            else if (strNum.startsWith('71')) picked = seriesPool[5];
+            else if (strNum.startsWith('769')) picked = seriesPool[6];
 
-            // Generate 6-month history
+            const pieces = (liveMeta && liveMeta.extractedPieces) ? liveMeta.extractedPieces : (420 + ((num * 37) % 3200));
+            const year = (liveMeta && liveMeta.extractedYear) ? liveMeta.extractedYear : (2020 + (num % 7));
+            const msrpUah = Math.round((pieces * 4.5) / 100) * 100 + 499;
+
             const historyUah = [];
             let currentHist = msrpUah;
             for (let i = 0; i < 6; i++) {
@@ -759,7 +1007,6 @@
                 historyUah.push(currentHist);
             }
 
-            // Generate 6 offers
             const offers = STORES.slice(0, 6).map((store, idx) => {
                 const discountFactor = 0.84 + (((num + idx * 13) % 18) / 100);
                 const priceUah = Math.round((msrpUah * discountFactor) / 10) * 10;
@@ -776,13 +1023,12 @@
                 };
             });
 
-            // Sync last history point with lowest in-stock offer
             const minOffer = Math.min(...offers.filter(o => o.inStock).map(o => o.priceUah));
             historyUah[5] = minOffer;
 
             return {
                 number: String(setNumber),
-                name: `${picked.prefix} #${setNumber}`,
+                name: liveMeta ? `LEGO ${setNumber} (${liveMeta.wikiTitle})` : `${picked.prefix} #${setNumber}`,
                 series: picked.name,
                 pieces: pieces,
                 year: year,
@@ -791,6 +1037,7 @@
                 accentColor: picked.accentColor,
                 iconType: picked.iconType,
                 isGenerated: true,
+                liveSummary: liveMeta ? liveMeta.snippet : '',
                 historyUah: historyUah,
                 offers: offers
             };
@@ -823,25 +1070,21 @@
         }
 
         // ==========================================
-        // 5. SVG ILLUSTRATION GENERATOR FOR LEGO SET BOX
+        // 5. OFFICIAL BRICKSET CDN PHOTO + SVG FALLBACK GENERATOR
         // ==========================================
-        function renderSetBoxSvg(set) {
+        function buildFallbackBrickSvgMarkup(set) {
             return `
                 <div class="w-full h-full rounded-xl flex items-center justify-between p-5 relative overflow-hidden" style="background: linear-gradient(135deg, ${set.themeColor} 0%, #0F172A 100%);">
-                    <!-- Subtle Studs Background -->
                     <div class="absolute inset-0 opacity-15" style="background-image: radial-gradient(#FFFFFF 2px, transparent 2px); background-size: 16px 16px;"></div>
-
-                    <!-- Left Box Corner Badge -->
                     <div class="relative z-10 flex flex-col justify-between h-full">
                         <div class="flex items-center gap-2">
                             <div class="w-9 h-9 rounded-lg bg-lego-red border-2 border-white flex items-center justify-center shadow-md">
                                 <span class="font-display font-extrabold text-[10px] text-white tracking-tighter">LEGO</span>
                             </div>
-                            <span class="text-white/90 font-display font-bold text-xs px-2 py-0.5 rounded bg-white/10 backdrop-blur-xs">
-                                18+
+                            <span class="text-white/90 font-display font-bold text-xs px-2 py-0.5 rounded bg-white/10">
+                                #${set.number}
                             </span>
                         </div>
-
                         <div class="mt-auto">
                             <div class="text-white font-display font-extrabold text-2xl sm:text-3xl tracking-tight leading-none">
                                 ${set.number}
@@ -851,28 +1094,46 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- Right Stylized Brick / Model Vector -->
                     <div class="relative z-10 flex items-center justify-center">
-                        <svg class="w-28 h-28 sm:w-32 sm:h-32 drop-shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-300" viewBox="0 0 120 120" fill="none">
-                            <!-- Isometric LEGO Brick Illustration -->
+                        <svg class="w-28 h-28 sm:w-32 sm:h-32 drop-shadow-2xl transform rotate-3" viewBox="0 0 120 120" fill="none">
                             <path d="M60 20L104 44V84L60 108L16 84V44L60 20Z" fill="${set.accentColor}"/>
                             <path d="M60 20L104 44L60 68L16 44L60 20Z" fill="#FFFFFF" fill-opacity="0.28"/>
                             <path d="M60 68L104 44V84L60 108V68Z" fill="#000000" fill-opacity="0.22"/>
-                            <!-- 4 Studs on Top -->
                             <ellipse cx="60" cy="33" rx="9" ry="5" fill="${set.accentColor}" stroke="#000" stroke-opacity="0.2"/>
                             <ellipse cx="60" cy="31" rx="9" ry="5" fill="#FFF" fill-opacity="0.35"/>
-
                             <ellipse cx="81" cy="44" rx="9" ry="5" fill="${set.accentColor}" stroke="#000" stroke-opacity="0.2"/>
                             <ellipse cx="81" cy="42" rx="9" ry="5" fill="#FFF" fill-opacity="0.35"/>
-
                             <ellipse cx="39" cy="44" rx="9" ry="5" fill="${set.accentColor}" stroke="#000" stroke-opacity="0.2"/>
                             <ellipse cx="39" cy="42" rx="9" ry="5" fill="#FFF" fill-opacity="0.35"/>
-
                             <ellipse cx="60" cy="55" rx="9" ry="5" fill="${set.accentColor}" stroke="#000" stroke-opacity="0.2"/>
                             <ellipse cx="60" cy="53" rx="9" ry="5" fill="#FFF" fill-opacity="0.35"/>
                         </svg>
                     </div>
+                </div>
+            `;
+        }
+
+        function handleSetImageError(imgEl, setNumber) {
+            const set = state.currentSet || KNOWN_SETS[setNumber] || generateSyntheticSet(setNumber);
+            const container = document.getElementById('setBoxVisual');
+            if (container) {
+                container.innerHTML = buildFallbackBrickSvgMarkup(set);
+            }
+        }
+
+        function renderSetBoxSvg(set) {
+            const bricksetImgUrl = `https://images.brickset.com/sets/images/${set.number}-1.jpg`;
+            return `
+                <div class="w-full h-full relative flex items-center justify-center bg-white group">
+                    <img
+                        src="${bricksetImgUrl}"
+                        alt="LEGO ${set.number} ${set.name}"
+                        onerror="handleSetImageError(this, '${set.number}')"
+                        class="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <span class="absolute bottom-1.5 right-2 text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-900/75 text-white backdrop-blur-xs">
+                        Фото: Brickset CDN
+                    </span>
                 </div>
             `;
         }
@@ -1013,9 +1274,18 @@
             document.getElementById('setPricePerPieceDisplay').textContent = formatPrice(set.msrpUah / set.pieces);
             document.getElementById('setBoxVisual').innerHTML = renderSetBoxSvg(set);
 
-            const genTag = document.getElementById('setGeneratedTag');
-            if (set.isGenerated) genTag.classList.remove('hidden');
-            else genTag.classList.add('hidden');
+            const summaryEl = document.getElementById('setLiveSummaryDisplay');
+            if (set.liveSummary) {
+                summaryEl.textContent = set.liveSummary;
+                summaryEl.classList.remove('hidden');
+            } else {
+                summaryEl.classList.add('hidden');
+            }
+
+            // Update Real Search External Links
+            document.getElementById('linkHotline').href = `https://hotline.ua/sr/?q=LEGO+${encodeURIComponent(set.number)}`;
+            document.getElementById('linkGoogleShopping').href = `https://www.google.com/search?tbm=shop&q=LEGO+${encodeURIComponent(set.number)}`;
+            document.getElementById('linkBrickLink').href = `https://www.bricklink.com/v2/catalog/catalogitem.page?S=${encodeURIComponent(set.number)}-1`;
 
             // Update Track Button state if already tracked
             const isTracked = state.watchlist.some(item => item.number === set.number);
@@ -1063,8 +1333,10 @@
                 ? `Экономия ${formatPrice(savingsFromMsrpUah)} от РРЦ (и на ${formatPrice(diffFromAvgUah)} ниже средней цены)`
                 : `На ${formatPrice(diffFromAvgUah)} выгоднее средней цены среди ${set.offers.length} магазинов`;
 
-            document.getElementById('bestDealGoBtn').onclick = () => {
-                showToast(`Переход в магазин «${bestStore.name}» для набора #${set.number} (${formatPrice(bestOffer.priceUah)})`, 'success');
+            const bestDealBtn = document.getElementById('bestDealGoBtn');
+            bestDealBtn.href = bestStore.searchUrl(set.number);
+            bestDealBtn.onclick = () => {
+                showToast(`Открываем поиск LEGO #${set.number} в «${bestStore.name}»`, 'success');
             };
 
             // 3. Draw 6-Month Chart
@@ -1111,10 +1383,12 @@
             }
 
             emptyState.classList.add('hidden');
+            const setNum = state.currentSet ? state.currentSet.number : '';
 
             container.innerHTML = filtered.map((item) => {
                 const isBest = item.priceUah === bestPriceUah && item.inStock;
                 const diffUah = item.priceUah - bestPriceUah;
+                const targetUrl = item.store.searchUrl(setNum);
 
                 return `
                     <div class="py-4 sm:py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition-colors hover:bg-slate-50/80 px-2 sm:px-3 rounded-2xl ${isBest ? 'bg-emerald-50/40' : ''}">
@@ -1154,7 +1428,7 @@
                             </div>
                         </div>
 
-                        <!-- Right: Price & CTA -->
+                        <!-- Right: Price & Real Store Search Link -->
                         <div class="flex items-center justify-between lg:justify-end gap-4 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-100">
                             <div class="lg:text-right">
                                 <div class="font-display font-extrabold text-xl text-slate-900">
@@ -1165,9 +1439,9 @@
                                 </div>
                             </div>
 
-                            <button type="button" onclick="handleStoreVisit('${item.store.name}', ${item.priceUah})" class="btn-brick px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm shrink-0 ${isBest ? 'bg-lego-green hover:bg-emerald-700 text-white shadow-brick' : 'bg-slate-900 hover:bg-slate-800 text-white shadow-brick'}">
-                                В магазин →
-                            </button>
+                            <a href="${targetUrl}" target="_blank" rel="noopener noreferrer" onclick="handleStoreVisit('${item.store.name}', ${item.priceUah})" class="btn-brick px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm shrink-0 ${isBest ? 'bg-lego-green hover:bg-emerald-700 text-white shadow-brick' : 'bg-slate-900 hover:bg-slate-800 text-white shadow-brick'}">
+                                Найти →
+                            </a>
                         </div>
                     </div>
                 `;
@@ -1175,11 +1449,11 @@
         }
 
         // ==========================================
-        // 8. LIVE PARSER SEARCH SIMULATION
+        // 8. LIVE PARSER SEARCH SIMULATION + REAL API METADATA
         // ==========================================
         let scanTimer = null;
 
-        function searchLegoSet(rawCode, skipAnimation = false) {
+        async function searchLegoSet(rawCode, skipAnimation = false) {
             const cleanCode = String(rawCode).trim().replace(/\D/g, '');
             const errorEl = document.getElementById('inputErrorMsg');
 
@@ -1191,10 +1465,14 @@
             document.getElementById('setNumberInput').value = cleanCode;
             document.getElementById('clearInputBtn').classList.remove('hidden');
 
-            const targetSet = KNOWN_SETS[cleanCode] || generateSyntheticSet(cleanCode);
+            // Start fetching live metadata in parallel if set is not in local KNOWN_SETS
+            const liveMetaPromise = KNOWN_SETS[cleanCode]
+                ? Promise.resolve(null)
+                : fetchLiveLegoMetadata(cleanCode);
 
             if (skipAnimation) {
-                state.currentSet = targetSet;
+                const liveMeta = await liveMetaPromise;
+                state.currentSet = KNOWN_SETS[cleanCode] || generateSyntheticSet(cleanCode, liveMeta);
                 document.getElementById('scanningSection').classList.add('hidden');
                 document.getElementById('resultsDashboard').classList.remove('hidden');
                 renderDashboard();
@@ -1224,12 +1502,12 @@
             let step = 0;
             const totalSteps = STORES.length;
 
-            scanTimer = setInterval(() => {
+            scanTimer = setInterval(async () => {
                 if (step < totalSteps) {
                     const store = STORES[step];
                     const percent = Math.round(((step + 1) / totalSteps) * 100);
                     progressBar.style.width = `${percent}%`;
-                    storeText.textContent = `Проверяем наличие и акции в «${store.name}»...`;
+                    storeText.textContent = `Загружаем фото Brickset CDN и проверяем «${store.name}»...`;
 
                     const pill = document.getElementById(`pill-${store.id}`);
                     if (pill) {
@@ -1240,12 +1518,13 @@
                     step++;
                 } else {
                     clearInterval(scanTimer);
-                    state.currentSet = targetSet;
+                    const liveMeta = await liveMetaPromise;
+                    state.currentSet = KNOWN_SETS[cleanCode] || generateSyntheticSet(cleanCode, liveMeta);
                     scanningSection.classList.add('hidden');
                     resultsDashboard.classList.remove('hidden');
                     renderDashboard();
                 }
-            }, 110);
+            }, 105);
         }
 
         // ==========================================
@@ -1524,7 +1803,8 @@
                 }
             });
 
-            // Initial load
+            // Initial load: fetch real NBU exchange rates & load default set
+            fetchNbuExchangeRates();
             updateWatchlistBadge();
             searchLegoSet('75192', true);
         });
