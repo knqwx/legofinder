@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="referrear" content="no-referrer">
+    <meta name="referrer" content="no-referrer">
     <title>BrickFinder — Агрегатор лучших цен на наборы LEGO</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -48,7 +48,6 @@
             background-image: radial-gradient(#CBD5E1 1.5px, transparent 1.5px);
             background-size: 24px 24px;
         }
-        /* LEGO Studs Pattern for headers/banners */
         .lego-studs-yellow {
             background-color: #FFCF00;
             background-image: radial-gradient(rgba(255, 255, 255, 0.45) 25%, transparent 28%),
@@ -63,7 +62,6 @@
             transform: translateY(3px);
             box-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.15) !important;
         }
-        /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -95,10 +93,8 @@
     <!-- Header -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
-            <!-- Logo -->
             <button type="button" onclick="resetToDefault(); return false;" class="flex items-center gap-2.5 group text-left">
                 <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-lego-red flex items-center justify-center shadow-brick-red relative overflow-hidden group-hover:scale-105 transition-transform">
-                    <!-- 2x2 Brick SVG Icon -->
                     <svg class="w-7 h-7 text-lego-yellow" viewBox="0 0 32 32" fill="none">
                         <rect x="4" y="10" width="24" height="16" rx="3" fill="currentColor"/>
                         <rect x="7" y="6" width="6" height="4" rx="1.5" fill="currentColor"/>
@@ -113,7 +109,6 @@
                 </div>
             </button>
 
-            <!-- Center/Right Live NBU Exchange Rate Status Pill -->
             <div class="hidden lg:flex items-center gap-2">
                 <div id="nbuRatePill" class="flex items-center gap-2 bg-slate-50 border border-slate-200/90 px-3 py-1.5 rounded-xl text-xs">
                     <span id="nbuStatusDot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
@@ -121,9 +116,7 @@
                 </div>
             </div>
 
-            <!-- Right Controls: Currency Switcher & Watchlist Button -->
             <div class="flex items-center gap-2 sm:gap-3">
-                <!-- Currency Switcher -->
                 <div class="bg-slate-100 p-1 rounded-xl flex items-center border border-slate-200" role="group" aria-label="Выбор валюты">
                     <button type="button" data-currency="UAH" class="currency-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-slate-900 shadow-sm">
                         UAH ₴
@@ -136,7 +129,6 @@
                     </button>
                 </div>
 
-                <!-- Watchlist Drawer Trigger -->
                 <button type="button" id="openWatchlistBtn" class="btn-brick relative flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow-brick">
                     <svg class="w-4 h-4 text-lego-yellow" fill="currentColor" viewBox="0 0 20 20">
                         <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"/>
@@ -162,7 +154,6 @@
                 Введите 4–6 значный артикул набора (например, <span class="font-bold underline decoration-lego-red">75192</span>, <span class="font-bold underline decoration-lego-blue">71799</span> или <span class="font-bold underline decoration-lego-green">21242</span>), и мы мгновенно сравним предложения продавцов.
             </p>
 
-            <!-- Search Bar Form -->
             <form id="searchForm" onsubmit="return false;" class="max-w-2xl mx-auto relative">
                 <div class="flex flex-col sm:flex-row gap-2.5 bg-white p-2 rounded-2xl shadow-xl border-2 border-slate-900">
                     <div class="relative flex-1 flex items-center">
@@ -198,7 +189,6 @@
                 </p>
             </form>
 
-            <!-- Mobile / Tablet NBU Rate Bar -->
             <div class="mt-3 flex lg:hidden flex-wrap justify-center gap-2">
                 <div class="inline-flex items-center gap-2 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-[11px] font-semibold text-slate-700 shadow-sm">
                     <span id="nbuStatusDotMobile" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
@@ -206,35 +196,34 @@
                 </div>
             </div>
 
-            <!-- Quick Pick Popular Sets with Mini Thumbnails -->
             <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
                 <span class="text-xs font-bold text-slate-800 mr-1">Популярные наборы:</span>
                 <button type="button" data-set="75192" class="quick-set-btn bg-white/95 hover:bg-white text-slate-900 text-xs font-semibold pl-1.5 pr-3 py-1 rounded-xl shadow-sm border border-slate-900/10 hover:border-slate-900/30 transition-all flex items-center gap-2">
-                    <img src="https://cdn.rebrickable.com/media/sets/75192-1.jpg" referrerpolicy="no-referrer" onerror="this.style.display='none'" alt="" class="w-6 h-6 rounded-md object-contain bg-slate-50 border border-slate-200/70">
+                    <img src="https://cdn.rebrickable.com/media/sets/75192-1.jpg" referrerpolicy="no-referrer" onload="if(!this.naturalWidth)this.style.display='none'" onerror="this.style.display='none'" alt="" class="w-6 h-6 rounded-md object-contain bg-slate-50 border border-slate-200/70">
                     <span><strong class="font-extrabold text-lego-blue">75192</strong> — Сокол Тысячелетия</span>
                 </button>
                 <button type="button" data-set="71799" class="quick-set-btn bg-white/95 hover:bg-white text-slate-900 text-xs font-semibold pl-1.5 pr-3 py-1 rounded-xl shadow-sm border border-slate-900/10 hover:border-slate-900/30 transition-all flex items-center gap-2">
-                    <img src="https://cdn.rebrickable.com/media/sets/71799-1.jpg" referrerpolicy="no-referrer" onerror="this.style.display='none'" alt="" class="w-6 h-6 rounded-md object-contain bg-slate-50 border border-slate-200/70">
+                    <img src="https://cdn.rebrickable.com/media/sets/71799-1.jpg" referrerpolicy="no-referrer" onload="if(!this.naturalWidth)this.style.display='none'" onerror="this.style.display='none'" alt="" class="w-6 h-6 rounded-md object-contain bg-slate-50 border border-slate-200/70">
                     <span><strong class="font-extrabold text-rose-700">71799</strong> — Рынки Ниндзяго</span>
                 </button>
                 <button type="button" data-set="21242" class="quick-set-btn bg-white/95 hover:bg-white text-slate-900 text-xs font-semibold pl-1.5 pr-3 py-1 rounded-xl shadow-sm border border-slate-900/10 hover:border-slate-900/30 transition-all flex items-center gap-2">
-                    <img src="https://cdn.rebrickable.com/media/sets/21242-1.jpg" referrerpolicy="no-referrer" onerror="this.style.display='none'" alt="" class="w-6 h-6 rounded-md object-contain bg-slate-50 border border-slate-200/70">
+                    <img src="https://cdn.rebrickable.com/media/sets/21242-1.jpg" referrerpolicy="no-referrer" onload="if(!this.naturalWidth)this.style.display='none'" onerror="this.style.display='none'" alt="" class="w-6 h-6 rounded-md object-contain bg-slate-50 border border-slate-200/70">
                     <span><strong class="font-extrabold text-emerald-700">21242</strong> — Арена Края</span>
                 </button>
                 <button type="button" data-set="10316" class="quick-set-btn bg-white/95 hover:bg-white text-slate-900 text-xs font-semibold pl-1.5 pr-3 py-1 rounded-xl shadow-sm border border-slate-900/10 hover:border-slate-900/30 transition-all flex items-center gap-2">
-                    <img src="https://cdn.rebrickable.com/media/sets/10316-1.jpg" referrerpolicy="no-referrer" onerror="this.style.display='none'" alt="" class="w-6 h-6 rounded-md object-contain bg-slate-50 border border-slate-200/70">
+                    <img src="https://cdn.rebrickable.com/media/sets/10316-1.jpg" referrerpolicy="no-referrer" onload="if(!this.naturalWidth)this.style.display='none'" onerror="this.style.display='none'" alt="" class="w-6 h-6 rounded-md object-contain bg-slate-50 border border-slate-200/70">
                     <span><strong class="font-extrabold text-emerald-700">10316</strong> — Ривенделл</span>
                 </button>
                 <button type="button" data-set="42143" class="quick-set-btn bg-white/95 hover:bg-white text-slate-900 text-xs font-semibold pl-1.5 pr-3 py-1 rounded-xl shadow-sm border border-slate-900/10 hover:border-slate-900/30 transition-all flex items-center gap-2">
-                    <img src="https://cdn.rebrickable.com/media/sets/42143-1.jpg" referrerpolicy="no-referrer" onerror="this.style.display='none'" alt="" class="w-6 h-6 rounded-md object-contain bg-slate-50 border border-slate-200/70">
+                    <img src="https://cdn.rebrickable.com/media/sets/42143-1.jpg" referrerpolicy="no-referrer" onload="if(!this.naturalWidth)this.style.display='none'" onerror="this.style.display='none'" alt="" class="w-6 h-6 rounded-md object-contain bg-slate-50 border border-slate-200/70">
                     <span><strong class="font-extrabold text-lego-red">42143</strong> — Ferrari Daytona SP3</span>
                 </button>
                 <button type="button" data-set="76419" class="quick-set-btn bg-white/95 hover:bg-white text-slate-900 text-xs font-semibold pl-1.5 pr-3 py-1 rounded-xl shadow-sm border border-slate-900/10 hover:border-slate-900/30 transition-all flex items-center gap-2">
-                    <img src="https://cdn.rebrickable.com/media/sets/76419-1.jpg" referrerpolicy="no-referrer" onerror="this.style.display='none'" alt="" class="w-6 h-6 rounded-md object-contain bg-slate-50 border border-slate-200/70">
+                    <img src="https://cdn.rebrickable.com/media/sets/76419-1.jpg" referrerpolicy="no-referrer" onload="if(!this.naturalWidth)this.style.display='none'" onerror="this.style.display='none'" alt="" class="w-6 h-6 rounded-md object-contain bg-slate-50 border border-slate-200/70">
                     <span><strong class="font-extrabold text-indigo-700">76419</strong> — Замок Хогвартс</span>
                 </button>
                 <button type="button" data-set="76917" class="quick-set-btn bg-white/95 hover:bg-white text-slate-900 text-xs font-semibold pl-1.5 pr-3 py-1 rounded-xl shadow-sm border border-slate-900/10 hover:border-slate-900/30 transition-all flex items-center gap-2">
-                    <img src="https://cdn.rebrickable.com/media/sets/76917-1.jpg" referrerpolicy="no-referrer" onerror="this.style.display='none'" alt="" class="w-6 h-6 rounded-md object-contain bg-slate-50 border border-slate-200/70">
+                    <img src="https://cdn.rebrickable.com/media/sets/76917-1.jpg" referrerpolicy="no-referrer" onload="if(!this.naturalWidth)this.style.display='none'" onerror="this.style.display='none'" alt="" class="w-6 h-6 rounded-md object-contain bg-slate-50 border border-slate-200/70">
                     <span><strong class="font-extrabold text-sky-700">76917</strong> — Nissan Skyline R34</span>
                 </button>
             </div>
@@ -244,7 +233,6 @@
     <!-- Main Content Area -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
-        <!-- Live Parser Scanning Animation Overlay / Section -->
         <div id="scanningSection" class="hidden max-w-2xl mx-auto my-8 bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200 text-center">
             <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-lego-yellow flex items-center justify-center shadow-brick-yellow animate-brick">
                 <svg class="w-9 h-9 text-slate-900" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -256,24 +244,16 @@
             </h2>
             <p id="scanningStoreText" class="text-sm text-slate-500 mb-5">Подключение к каталогам продавцов...</p>
 
-            <!-- Progress Bar -->
             <div class="w-full bg-slate-100 h-4 rounded-full overflow-hidden p-0.5 border border-slate-200 mb-4">
                 <div id="scanProgressBar" class="h-full bg-gradient-to-r from-lego-blue via-lego-red to-lego-yellow rounded-full transition-all duration-150" style="width: 0%"></div>
             </div>
 
-            <!-- Store Badges Pinging -->
-            <div id="scanStorePills" class="flex flex-wrap justify-center gap-2 text-xs">
-                <!-- Populated by JS -->
-            </div>
+            <div id="scanStorePills" class="flex flex-wrap justify-center gap-2 text-xs"></div>
         </div>
 
-        <!-- Results Dashboard -->
         <div id="resultsDashboard" class="space-y-6">
-
-            <!-- Top Grid: Set Info Card + Best Deal Highlight -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
-                <!-- Left (5 cols): LEGO Set Details Card -->
                 <div class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-card border border-slate-200/80 flex flex-col justify-between">
                     <div>
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -286,10 +266,7 @@
                             </span>
                         </div>
 
-                        <!-- Real LEGO Box Photo Cascade with Loading Skeleton, Lightbox Trigger & SVG Fallback -->
-                        <div id="setBoxVisual" class="w-full h-56 sm:h-64 rounded-2xl mb-5 relative overflow-hidden flex items-center justify-center p-4 border border-slate-200/70 bg-white">
-                            <!-- Rendered dynamically via JS -->
-                        </div>
+                        <div id="setBoxVisual" class="w-full h-56 sm:h-64 rounded-2xl mb-5 relative overflow-hidden flex items-center justify-center p-4 border border-slate-200/70 bg-white"></div>
 
                         <div class="flex items-baseline justify-between gap-2 mb-1">
                             <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Артикул <span id="setNumberDisplay" class="text-slate-800">#75192</span></span>
@@ -304,7 +281,6 @@
                         </p>
                         <p id="setLiveSummaryDisplay" class="hidden text-xs text-slate-500 leading-relaxed mb-3 line-clamp-2"></p>
 
-                        <!-- Specs Grid -->
                         <div class="grid grid-cols-3 gap-2.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 mb-4">
                             <div>
                                 <p class="text-[11px] text-slate-500 font-medium">Деталей</p>
@@ -320,7 +296,6 @@
                             </div>
                         </div>
 
-                        <!-- Direct Real Search Links (Rozetka / OLX.ua / eBay / BrickLink / Hotline) -->
                         <div class="mb-4">
                             <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Открыть поиск артикула на площадках:</p>
                             <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
@@ -348,7 +323,6 @@
                         </div>
                     </div>
 
-                    <!-- Track Price Action Button -->
                     <button type="button" id="openTrackModalBtn" class="btn-brick w-full py-3.5 px-4 rounded-2xl bg-lego-yellow hover:bg-lego-yellowDark text-slate-900 font-display font-bold text-sm sm:text-base shadow-brick-yellow flex items-center justify-center gap-2">
                         <svg class="w-5 h-5 text-slate-900" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/>
@@ -357,9 +331,7 @@
                     </button>
                 </div>
 
-                <!-- Right (7 cols): Best Deal Card + 6-Month Price Chart -->
                 <div class="lg:col-span-7 bg-white rounded-3xl p-6 shadow-card border-2 border-lego-green/40 relative overflow-hidden flex flex-col justify-between">
-                    <!-- Top Ribbon -->
                     <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                         <div class="flex items-center gap-2">
                             <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-lego-green text-white text-xs sm:text-sm font-extrabold uppercase tracking-wide shadow-sm">
@@ -378,7 +350,6 @@
                         </span>
                     </div>
 
-                    <!-- Best Deal Main Row -->
                     <div class="bg-gradient-to-br from-emerald-50/80 via-white to-slate-50 rounded-2xl p-5 border border-emerald-200/80 mb-5">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div class="min-w-0 flex-1">
@@ -426,7 +397,6 @@
                         </div>
                     </div>
 
-                    <!-- 6-Month Price History Chart (Canvas) -->
                     <div>
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                             <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
@@ -448,9 +418,7 @@
                 </div>
             </div>
 
-            <!-- Offers Section: Filters, Sorting & Store List -->
             <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-card border border-slate-200/80">
-                <!-- Controls Header -->
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-200">
                     <div>
                         <div class="flex flex-wrap items-center gap-2">
@@ -466,27 +434,19 @@
                         <p class="text-xs sm:text-sm text-slate-500 mt-1">Нажмите «Открыть →» или «Найти →», чтобы перейти на страницу объявления, товара или поиска</p>
                     </div>
 
-                    <!-- Filters & Sort Controls -->
                     <div class="flex flex-wrap items-center gap-2.5">
-                        <!-- Filter: LIVE Only -->
                         <label class="cursor-pointer select-none inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs sm:text-sm font-semibold text-slate-700 transition-colors">
                             <input type="checkbox" id="filterLiveOnly" class="w-4 h-4 rounded text-lego-blue focus:ring-lego-blue accent-lego-blue">
                             <span>Только LIVE</span>
                         </label>
-
-                        <!-- Filter: In Stock Only -->
                         <label class="cursor-pointer select-none inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs sm:text-sm font-semibold text-slate-700 transition-colors">
                             <input type="checkbox" id="filterInStock" class="w-4 h-4 rounded text-lego-blue focus:ring-lego-blue accent-lego-blue">
                             <span>Только в наличии</span>
                         </label>
-
-                        <!-- Filter: Free Shipping -->
                         <label class="cursor-pointer select-none inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs sm:text-sm font-semibold text-slate-700 transition-colors">
                             <input type="checkbox" id="filterFreeShipping" class="w-4 h-4 rounded text-lego-blue focus:ring-lego-blue accent-lego-blue">
                             <span>Бесплатная доставка</span>
                         </label>
-
-                        <!-- Sort Select -->
                         <div class="relative">
                             <select id="sortOffersSelect" class="appearance-none bg-slate-900 text-white text-xs sm:text-sm font-bold pl-3.5 pr-9 py-2.5 rounded-xl cursor-pointer focus:outline-none focus:ring-2 focus:ring-lego-blue">
                                 <option value="price_asc">Сначала дешевле</option>
@@ -501,12 +461,8 @@
                     </div>
                 </div>
 
-                <!-- Offers List Container -->
-                <div id="offersListContainer" class="divide-y divide-slate-100 mt-2">
-                    <!-- Populated via JS -->
-                </div>
+                <div id="offersListContainer" class="divide-y divide-slate-100 mt-2"></div>
 
-                <!-- Empty Filter State -->
                 <div id="emptyFilterState" class="hidden py-12 text-center">
                     <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
                         <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -523,7 +479,6 @@
         </div>
     </main>
 
-    <!-- Footer -->
     <footer class="bg-white border-t border-slate-200 mt-12 py-6 px-4">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
             <div class="flex items-center gap-2">
@@ -608,9 +563,7 @@
                     </button>
                 </div>
 
-                <div id="watchlistItemsContainer" class="mt-4 space-y-3">
-                    <!-- Populated via JS -->
-                </div>
+                <div id="watchlistItemsContainer" class="mt-4 space-y-3"></div>
             </div>
 
             <div class="pt-4 border-t border-slate-200 mt-6">
@@ -644,9 +597,6 @@
     </div>
 
     <script>
-        // ==========================================
-        // 1. DATA & CORE CATALOG (45+ POPULAR SETS)
-        // ==========================================
         const CURRENCIES = {
             UAH: { symbol: '₴', rate: 1, position: 'after', decimals: 0, uahPerUnit: 1 },
             USD: { symbol: '$', rate: 1 / 41.50, position: 'before', decimals: 2, uahPerUnit: 41.50 },
@@ -667,7 +617,7 @@
         const COMPACT_SET_CATALOG = {
             '75192': { ru: 'Сокол Тысячелетия (UCS)', en: 'Millennium Falcon (UCS)', series: 'Star Wars™', pieces: 7541, year: 2017, msrpUsd: 849.99, themeColor: '#1E293B', accentColor: '#FFCF00' },
             '42143': { ru: 'Ferrari Daytona SP3', en: 'Ferrari Daytona SP3', series: 'Technic™', pieces: 3778, year: 2022, msrpUsd: 449.99, themeColor: '#D9232E', accentColor: '#FFCF00' },
-            '10305': { ru: 'Замок рыцарей Льва (90 лет LEGO)', en: 'Lion Knights' Castle', series: 'Icons™', pieces: 4514, year: 2022, msrpUsd: 399.99, themeColor: '#006CB7', accentColor: '#FFCF00' },
+            '10305': { ru: 'Замок рыцарей Льва (90 лет LEGO)', en: "Lion Knights' Castle", series: 'Icons™', pieces: 4514, year: 2022, msrpUsd: 399.99, themeColor: '#006CB7', accentColor: '#FFCF00' },
             '21325': { ru: 'Средневековая кузница', en: 'Medieval Blacksmith', series: 'Ideas™', pieces: 2164, year: 2021, msrpUsd: 179.99, themeColor: '#00852B', accentColor: '#FFCF00' },
             '10294': { ru: 'Титаник (RMS Titanic)', en: 'LEGO Titanic', series: 'Icons™', pieces: 9090, year: 2021, msrpUsd: 679.99, themeColor: '#0F172A', accentColor: '#D9232E' },
             '76139': { ru: 'Бэтмобиль 1989 года', en: '1989 Batmobile', series: 'DC Super Heroes™', pieces: 3306, year: 2019, msrpUsd: 249.99, themeColor: '#18181B', accentColor: '#FFCF00' },
@@ -677,7 +627,7 @@
             '10316': { ru: 'Властелин колец: Ривенделл', en: 'The Lord of the Rings: Rivendell', series: 'Icons™', pieces: 6167, year: 2023, msrpUsd: 499.99, themeColor: '#065F46', accentColor: '#FDE047' },
             '42154': { ru: '2022 Ford GT', en: '2022 Ford GT', series: 'Technic™', pieces: 1466, year: 2023, msrpUsd: 119.99, themeColor: '#1E3A8A', accentColor: '#FFFFFF' },
             '76917': { ru: 'Двойной форсаж: Nissan Skyline GT-R (R34)', en: '2 Fast 2 Furious Nissan Skyline GT-R (R34)', series: 'Speed Champions™', pieces: 319, year: 2023, msrpUsd: 24.99, themeColor: '#475569', accentColor: '#38BDF8' },
-            '21348': { ru: 'Dungeons & Dragons: Сказка красного дракона', en: 'Dungeons & Dragons: Red Dragon's Tale', series: 'Ideas™', pieces: 3745, year: 2024, msrpUsd: 359.99, themeColor: '#991B1B', accentColor: '#FACC15' },
+            '21348': { ru: 'Dungeons & Dragons: Сказка красного дракона', en: "Dungeons & Dragons: Red Dragon's Tale", series: 'Ideas™', pieces: 3745, year: 2024, msrpUsd: 359.99, themeColor: '#991B1B', accentColor: '#FACC15' },
             '75355': { ru: 'Звездный истребитель X-Wing (UCS)', en: 'X-Wing Starfighter (UCS)', series: 'Star Wars™', pieces: 1949, year: 2023, msrpUsd: 239.99, themeColor: '#1E293B', accentColor: '#EF4444' },
             '10300': { ru: 'Машина времени из «Назад в будущее»', en: 'Back to the Future Time Machine', series: 'Icons™', pieces: 1872, year: 2022, msrpUsd: 199.99, themeColor: '#334155', accentColor: '#38BDF8' },
             '21330': { ru: 'Один дома (Дом Маккаллистеров)', en: 'Home Alone', series: 'Ideas™', pieces: 3955, year: 2021, msrpUsd: 299.99, themeColor: '#991B1B', accentColor: '#16A34A' },
@@ -685,7 +635,7 @@
             '75331': { ru: 'Лезвие Бритвы (The Razor Crest UCS)', en: 'The Razor Crest (UCS)', series: 'Star Wars™', pieces: 6187, year: 2022, msrpUsd: 599.99, themeColor: '#334155', accentColor: '#F59E0B' },
             '42130': { ru: 'Мотоцикл BMW M 1000 RR', en: 'BMW M 1000 RR', series: 'Technic™', pieces: 1920, year: 2022, msrpUsd: 249.99, themeColor: '#1D4ED8', accentColor: '#DC2626' },
             '10326': { ru: 'Музей естественной истории', en: 'Natural History Museum', series: 'Icons™', pieces: 4014, year: 2023, msrpUsd: 299.99, themeColor: '#047857', accentColor: '#FDE047' },
-            '21341': { ru: 'Дисней Фокус-покус: Коттедж сестер Сандерсон', en: 'Disney Hocus Pocus: The Sanderson Sisters' Cottage', series: 'Ideas™', pieces: 2316, year: 2023, msrpUsd: 229.99, themeColor: '#581C87', accentColor: '#F97316' },
+            '21341': { ru: 'Дисней Фокус-покус: Коттедж сестер Сандерсон', en: "Disney Hocus Pocus: The Sanderson Sisters' Cottage", series: 'Ideas™', pieces: 2316, year: 2023, msrpUsd: 229.99, themeColor: '#581C87', accentColor: '#F97316' },
             '76419': { ru: 'Замок Хогвартс и окрестности', en: 'Hogwarts Castle and Grounds', series: 'Harry Potter™', pieces: 2660, year: 2023, msrpUsd: 169.99, themeColor: '#312E81', accentColor: '#FACC15' },
             '75375': { ru: 'Сокол Тысячелетия (25 лет LEGO Star Wars)', en: 'Millennium Falcon (Mid-scale)', series: 'Star Wars™', pieces: 921, year: 2024, msrpUsd: 84.99, themeColor: '#1E293B', accentColor: '#38BDF8' },
             '42172': { ru: 'McLaren P1', en: 'McLaren P1', series: 'Technic™', pieces: 3893, year: 2024, msrpUsd: 449.99, themeColor: '#EA580C', accentColor: '#18181B' },
@@ -765,10 +715,7 @@
             };
         }
 
-        // ==========================================
-        // 2. MULTI-PROXY & LIVE SCRAPING ENGINE (ROZETKA + OLX + EBAY + BRICKSET)
-        // ==========================================
-        async function fetchWithCorsFallback(targetUrl, timeoutMs = 6000) {
+        async function fetchWithCorsFallback(targetUrl, timeoutMs = 4500) {
             const proxies = [
                 (u) => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
                 (u) => `https://corsproxy.io/?${encodeURIComponent(u)}`,
@@ -785,7 +732,7 @@
                         const text = await res.text();
                         if (text && text.length > 40) return text;
                     }
-                } catch (e) {
+                } catch (_) {
                     clearTimeout(timer);
                 }
             }
@@ -795,19 +742,20 @@
         async function fetchLiveRozetkaOffers(setNumber, minExpectedUah) {
             try {
                 const apiUrl = `https://search.rozetka.com.ua/ua/search/api/v6/?front-type=xl&country=UA&lang=ua&text=LEGO+${encodeURIComponent(setNumber)}`;
-                const rawText = await fetchWithCorsFallback(apiUrl, 6000);
+                const rawText = await fetchWithCorsFallback(apiUrl, 4500);
                 if (!rawText) return [];
 
                 const json = JSON.parse(rawText);
                 const goods = json?.data?.goods || [];
                 const matched = [];
+                const numRegex = new RegExp(`\b${setNumber}\b`);
+                const accRegex = /підсвіт|подсвет|light\s*kit|кейс|витрин|вітрин|display\s*case|брелок|наклейк|лед|led/i;
 
                 for (const item of goods) {
                     const title = String(item.title || '').trim();
                     const price = Number(item.price || 0);
-                    const hasSetNum = new RegExp(`\b${setNumber}\b`).test(title) || title.includes(setNumber);
-                    const isAccessory = /підсвіт|подсвет|light\s*kit|кейс|витрин|вітрин|display\s*case|брелок|наклейк|лед|led/i.test(title);
-                    if (hasSetNum && !isAccessory && price >= minExpectedUah * 0.35 && item.href) {
+                    const hasSetNum = numRegex.test(title) || title.includes(setNumber);
+                    if (hasSetNum && !accRegex.test(title) && price >= minExpectedUah * 0.35 && item.href) {
                         const fullUrl = item.href.startsWith('http') ? item.href : `https://rozetka.com.ua${item.href}`;
                         matched.push({
                             storeId: 'rozetka_live',
@@ -827,7 +775,7 @@
 
                 matched.sort((a, b) => a.priceUah - b.priceUah);
                 return matched.slice(0, 3);
-            } catch (e) {
+            } catch (_) {
                 return [];
             }
         }
@@ -835,12 +783,14 @@
         async function fetchLiveOlxOffers(setNumber, minExpectedUah) {
             try {
                 const apiUrl = `https://www.olx.ua/api/v1/offers/?offset=0&limit=12&query=LEGO+${encodeURIComponent(setNumber)}`;
-                const rawText = await fetchWithCorsFallback(apiUrl, 6000);
+                const rawText = await fetchWithCorsFallback(apiUrl, 4500);
                 if (!rawText) return [];
 
                 const json = JSON.parse(rawText);
                 const offers = json?.data || [];
                 const matched = [];
+                const numRegex = new RegExp(`\b${setNumber}\b`);
+                const accRegex = /підсвіт|подсвет|light|інструкц|инструкц|коробк|наклейк/i;
 
                 for (const ad of offers) {
                     const title = String(ad.title || '').trim();
@@ -853,10 +803,9 @@
                     if (currency === 'USD') priceUah = Math.round(priceVal * (CURRENCIES.USD.uahPerUnit || 41.5));
                     if (currency === 'EUR') priceUah = Math.round(priceVal * (CURRENCIES.EUR.uahPerUnit || 45.0));
 
-                    const hasSetNum = new RegExp(`\b${setNumber}\b`).test(title) || title.includes(setNumber);
-                    const isAccessory = /підсвіт|подсвет|light|інструкц|инструкц|коробк|наклейк/i.test(title);
+                    const hasSetNum = numRegex.test(title) || title.includes(setNumber);
 
-                    if (hasSetNum && !isAccessory && priceUah >= minExpectedUah * 0.35 && url) {
+                    if (hasSetNum && !accRegex.test(title) && priceUah >= minExpectedUah * 0.35 && url) {
                         const city = ad.location?.city?.name ? ` · ${ad.location.city.name}` : '';
                         matched.push({
                             storeId: 'olx_live',
@@ -876,7 +825,7 @@
 
                 matched.sort((a, b) => a.priceUah - b.priceUah);
                 return matched.slice(0, 3);
-            } catch (e) {
+            } catch (_) {
                 return [];
             }
         }
@@ -884,7 +833,7 @@
         async function fetchLiveBricksetData(setNumber) {
             try {
                 const pageUrl = `https://brickset.com/sets/${encodeURIComponent(setNumber)}-1`;
-                const html = await fetchWithCorsFallback(pageUrl, 5500);
+                const html = await fetchWithCorsFallback(pageUrl, 4500);
                 if (!html || html.includes('404 Not Found')) return null;
 
                 const doc = new DOMParser().parseFromString(html, 'text/html');
@@ -896,8 +845,7 @@
                 let year = null;
                 let theme = null;
 
-                const dts = Array.from(doc.querySelectorAll('dt'));
-                for (const dt of dts) {
+                for (const dt of Array.from(doc.querySelectorAll('dt'))) {
                     const label = dt.textContent.trim().toLowerCase();
                     const dd = dt.nextElementSibling?.textContent?.trim() || '';
                     if (label === 'rrp') {
@@ -937,7 +885,7 @@
                         isLive: true
                     } : null
                 };
-            } catch (e) {
+            } catch (_) {
                 return null;
             }
         }
@@ -945,13 +893,15 @@
         async function fetchLiveEbayOffers(setNumber, minExpectedUah) {
             try {
                 const ebayUrl = `https://www.ebay.com/sch/i.html?_nkw=LEGO+${encodeURIComponent(setNumber)}&LH_BIN=1&_sop=15`;
-                const html = await fetchWithCorsFallback(ebayUrl, 6000);
+                const html = await fetchWithCorsFallback(ebayUrl, 4500);
                 if (!html) return [];
 
                 const doc = new DOMParser().parseFromString(html, 'text/html');
                 const items = Array.from(doc.querySelectorAll('.s-item'));
                 const uahRate = CURRENCIES.USD.uahPerUnit || 41.5;
                 const matched = [];
+                const numRegex = new RegExp(`\b${setNumber}\b`);
+                const fakeRegex = /light\s*kit|led\s*kit|manual\s*only|box\s*only|instructions\s*only|minifigure\s*only/i;
 
                 for (const el of items) {
                     if (matched.length >= 2) break;
@@ -962,12 +912,10 @@
 
                     const title = titleEl.textContent.replace(/^New Listing/i, '').trim();
                     if (/shop on ebay/i.test(title)) continue;
-                    const hasSetNum = new RegExp(`\b${setNumber}\b`).test(title) || title.includes(setNumber);
-                    const isFakeOrPart = /light\s*kit|led\s*kit|manual\s*only|box\s*only|instructions\s*only|minifigure\s*only/i.test(title);
-                    if (!hasSetNum || isFakeOrPart) continue;
+                    const hasSetNum = numRegex.test(title) || title.includes(setNumber);
+                    if (!hasSetNum || fakeRegex.test(title)) continue;
 
-                    const priceText = priceEl.textContent.trim();
-                    const usdMatch = priceText.match(/\$([\d,.]+)/);
+                    const usdMatch = priceEl.textContent.trim().match(/\$([\d,.]+)/);
                     if (usdMatch) {
                         const usdVal = parseFloat(usdMatch[1].replace(/,/g, ''));
                         const uahVal = Math.round(usdVal * uahRate);
@@ -990,14 +938,11 @@
                     }
                 }
                 return matched;
-            } catch (e) {
+            } catch (_) {
                 return [];
             }
         }
 
-        // ==========================================
-        // 3. APPLICATION STATE & LIVE NBU EXCHANGE RATES
-        // ==========================================
         let state = {
             currency: 'UAH',
             currentSet: null,
@@ -1028,7 +973,6 @@
                 if (usdObj && eurObj && usdObj.rate > 0 && eurObj.rate > 0) {
                     CURRENCIES.USD.uahPerUnit = Number(usdObj.rate);
                     CURRENCIES.USD.rate = 1 / Number(usdObj.rate);
-
                     CURRENCIES.EUR.uahPerUnit = Number(eurObj.rate);
                     CURRENCIES.EUR.rate = 1 / Number(eurObj.rate);
 
@@ -1050,8 +994,8 @@
                     renderWatchlistDrawer();
                     return;
                 }
-                throw new Error('Missing USD/EUR in NBU response');
-            } catch (err) {
+                throw new Error('Missing USD/EUR');
+            } catch (_) {
                 state.nbuLive = false;
                 const fallbackText = `Курс: $ 1 = ${CURRENCIES.USD.uahPerUnit.toFixed(2)} ₴ | € 1 = ${CURRENCIES.EUR.uahPerUnit.toFixed(2)} ₴`;
                 if (dotDesktop && textDesktop) {
@@ -1065,9 +1009,6 @@
             }
         }
 
-        // ==========================================
-        // 4. REAL LEGO METADATA & LIVE PRICE RESOLVER
-        // ==========================================
         async function fetchWikidataEntity(setNumber) {
             try {
                 const [enRes, ruRes] = await Promise.all([
@@ -1098,7 +1039,7 @@
                 const enTitle = bestEn ? cleanTitle(bestEn.label) : '';
                 const ruTitle = bestRu ? cleanTitle(bestRu.label) : '';
                 const description = (bestRu?.description || bestEn?.description || '');
-                const yearMatch = description.match(/(199\d|20[0-2]\d)/);
+                const yearMatch = description.match(/ (199\d|20[0-2]\d) /);
 
                 return {
                     name: ruTitle || enTitle || `LEGO ${setNumber}`,
@@ -1107,7 +1048,7 @@
                     year: yearMatch ? parseInt(yearMatch[1], 10) : null,
                     sourceLabel: 'Wikidata'
                 };
-            } catch (e) {
+            } catch (_) {
                 return null;
             }
         }
@@ -1143,7 +1084,7 @@
                 else if (enHit && enHit.title.includes(setNumber)) extractedName = enHit.title;
 
                 const piecesMatch = snippet.match(/(\d[\d\s,]{1,6})\s*(?:pieces|parts|детал)/i);
-                const yearMatch = snippet.match(/(199\d|20[0-2]\d)/);
+                const yearMatch = snippet.match(/ (199\d|20[0-2]\d) /);
 
                 return {
                     name: extractedName || '',
@@ -1154,7 +1095,7 @@
                     wikiImageUrl: wikiImageUrl,
                     sourceLabel: 'Wikipedia'
                 };
-            } catch (e) {
+            } catch (_) {
                 return null;
             }
         }
@@ -1254,7 +1195,6 @@
             if (ebayLive && ebayLive.length > 0) liveOffers.push(...ebayLive);
             if (bricksetLive && bricksetLive.offer) liveOffers.push(bricksetLive.offer);
 
-            // Deduplicate by directUrl if present
             const seenUrls = new Set();
             const uniqueOffers = [...liveOffers, ...baseSet.offers].filter(o => {
                 if (!o.directUrl) return true;
@@ -1274,9 +1214,6 @@
             return baseSet;
         }
 
-        // ==========================================
-        // 5. CURRENCY FORMATTING HELPERS
-        // ==========================================
         function formatPrice(amountUah) {
             const cfg = CURRENCIES[state.currency];
             const converted = amountUah * cfg.rate;
@@ -1300,9 +1237,6 @@
             return Math.round(amountInSelectedCurrency / cfg.rate);
         }
 
-        // ==========================================
-        // 6. MULTI-SOURCE LEGO IMAGE CASCADE + LIGHTBOX + SVG FALLBACK
-        // ==========================================
         function buildImageCandidates(set) {
             const id = set.number;
             const list = [
@@ -1361,6 +1295,10 @@
         }
 
         function onSetPhotoLoaded(imgEl) {
+            if (!imgEl.complete || imgEl.naturalWidth === 0) {
+                handleSetImageError(imgEl);
+                return;
+            }
             const skeleton = document.getElementById('setImgSkeleton');
             if (skeleton) skeleton.classList.add('hidden');
             imgEl.classList.remove('opacity-0');
@@ -1433,9 +1371,6 @@
             `;
         }
 
-        // ==========================================
-        // 7. 6-MONTH PRICE HISTORY CHART (HTML5 CANVAS)
-        // ==========================================
         function drawPriceHistoryChart(historyUah) {
             const canvas = document.getElementById('priceHistoryCanvas');
             if (!canvas) return;
@@ -1544,9 +1479,6 @@
             });
         }
 
-        // ==========================================
-        // 8. RENDERING FUNCTIONS
-        // ==========================================
         function renderDashboard() {
             const set = state.currentSet;
             if (!set) return;
@@ -1775,9 +1707,6 @@
             }).join('');
         }
 
-        // ==========================================
-        // 9. LIVE PARSER SEARCH SIMULATION + REAL API METADATA
-        // ==========================================
         let scanTimer = null;
 
         async function searchLegoSet(rawCode, skipAnimation = false) {
@@ -1845,12 +1774,9 @@
                     resultsDashboard.classList.remove('hidden');
                     renderDashboard();
                 }
-            }, 95);
+            }, 75);
         }
 
-        // ==========================================
-        // 10. WATCHLIST (LOCALSTORAGE) & MODAL LOGIC
-        // ==========================================
         function saveWatchlist() {
             localStorage.setItem('brickfinder_watchlist', JSON.stringify(state.watchlist));
             updateWatchlistBadge();
@@ -1949,9 +1875,6 @@
             searchLegoSet(setNumber, false);
         }
 
-        // ==========================================
-        // 11. TOAST NOTIFICATIONS & INTERACTIONS
-        // ==========================================
         function showToast(message, type = 'success') {
             const container = document.getElementById('toastContainer');
             const toast = document.createElement('div');
@@ -1982,9 +1905,6 @@
             searchLegoSet('75192', false);
         }
 
-        // ==========================================
-        // 12. EVENT LISTENERS & INITIALIZATION
-        // ==========================================
         document.addEventListener('DOMContentLoaded', () => {
             const searchForm = document.getElementById('searchForm');
             const inputEl = document.getElementById('setNumberInput');
